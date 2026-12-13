@@ -69,9 +69,13 @@ const reportJsonSchema = {
                 },
                 required: ["day", "focus", "tasks"]
             }
+        },
+        jobTitle:{
+            type:"String",
+            description:"Job title based on the job description"
         }
     },
-    required: ["matchScore", "techQuestions", "behaveQuestions", "skillGaps", "prepPlan"]
+    required: ["matchScore", "techQuestions", "behaveQuestions", "skillGaps", "prepPlan", "jobTitle "]
 }
 
 const reportSchema = z.fromJSONSchema(reportJsonSchema)

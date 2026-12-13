@@ -1,6 +1,8 @@
 import { PDFParse } from "pdf-parse";
 import { generateReport } from "../services/ai.service.js";
 import { reportModel } from "../models/report.model.js";
+
+
 export const makeReport=async (req,res)=>{
     try{
     const resumeFile = req.file //multer stores the pdf in ram which can be accessed by req.file
@@ -28,4 +30,34 @@ export const makeReport=async (req,res)=>{
         res.status(500).json({ message: "Failed to generate report", error: err.message });
     }
     //if we put success message outside try catch block, that message will sstill be sent in case of an error
+}
+
+
+export const getReportById= async(req,res)=>{
+    const {reportId}=req.params;
+
+    const foundReport=await reportModel.findOne({_id:reportId,user:req.user.id})
+
+    if(!foundReport)
+    {
+        return res.status(404).json({
+            message:"Interview report not found"
+        })
+    }
+
+    res.status(200).json({
+        message:"Report fetched successfully",
+        foundReport
+    })
+}
+
+export const getAllReports= async(req,res)=>{
+    const allReports=await reportModel.find({user:req.user.id})
+    .sort({createdAt:-1})
+    .select("jobTitle")
+
+    res.status(200).json({
+        message:"All reports fetched successfully",
+        allReports
+    })
 }

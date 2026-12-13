@@ -35,8 +35,10 @@ export const register = async (req, res) => {
     });
 
     const token = jwt.sign(
-        { username: newUser.username, email: newUser.email },
-        config.JWT_SECRET
+        { id:newUser._id , username: newUser.username, email: newUser.email },
+        config.JWT_SECRET,{
+            expiresIn:"1d"
+        }
     );
 
     res.cookie("token", token, {
@@ -82,7 +84,7 @@ export const login = async (req,res)=>{
         })
     }
 
-    const token = jwt.sign({id:user._id,username:user.username},
+    const token = jwt.sign({id:user._id,username:user.username,email:user.email},
         config.JWT_SECRET,{
             expiresIn:"1d"
         }

@@ -59,6 +59,7 @@ $pink-tint: rgba(209, 46, 114, 0.14);
     background: $panel;
     border-right: 1px solid $border;
     overflow-y: auto;
+    font-size: 25px;
 
     nav {
       display: flex;
@@ -89,14 +90,14 @@ $pink-tint: rgba(209, 46, 114, 0.14);
 
     span {
       position: relative;
-      font-size: 1.75rem;
+      font-size: 1.40rem;
       font-weight: 600;
     }
   }
 
   &__score-text {
     color: $muted;
-    font-size: 0.875rem;
+    font-size: 0.86rem;
   }
 
   &__nav-btn {
@@ -301,20 +302,24 @@ $pink-tint: rgba(209, 46, 114, 0.14);
   &__gap {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    justify-content: center;
+    align-items: center;
     gap: 0.6rem;
     padding: 0.9rem 1rem;
     background: $surface;
     border: 1px solid $border;
     border-radius: 10px;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
+    text-align: center;
   }
 
   &__chip {
     padding: 0.1rem 0.6rem;
     border: 1px solid;
-    border-radius: 999px;
-    font-size: 0.75rem;
+    border-radius: 15px;
+    font-size: 0.6rem;
+    text-align: center;
+    width: 100%;
 
     &--high {
       color: #fff;

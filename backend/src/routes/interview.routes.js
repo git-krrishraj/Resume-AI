@@ -14,5 +14,6 @@ const interviewRoutes=express.Router()
  */
 
 interviewRoutes.post('/',authUser,upload.single("resume"),interviewController.makeReport)
-
+interviewRoutes.get('/report/:reportId',authUser,interviewController.getReportById)
+interviewRoutes.get('/report/get-all',authUser,interviewController.getAllReports)
 export default interviewRoutes

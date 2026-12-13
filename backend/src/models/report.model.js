@@ -123,6 +123,9 @@ const reportSchema = new mongoose.Schema({
         min:0,
         max:100
     },
+    jobTitle:{
+        type:String
+    },
     techQuestions:[
         questionSchema
     ],
