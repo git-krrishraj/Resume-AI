@@ -1,24 +1,31 @@
 import { PDFParse } from "pdf-parse";
 import { generateReport } from "../services/ai.service.js";
 import { reportModel } from "../models/report.model.js";
-export const makeReport=(req,res)=>{
+export const makeReport=async (req,res)=>{
+    try{
     const resumeFile = req.file //multer stores the pdf in ram which can be accessed by req.file
-    const resumeText = PDFParse(req.file.buffer)
+    const parser = new PDFParse({ data: Uint8Array.from(req.file.buffer) });
+    const result = await parser.getText();
+    const resumeText = result.text;
     //req.file contains metadata about pdf, req.file.buffer actually contains the metadata about pdf, whereas req.file.buffer contains the actual file data sitting in memory
     const {selfDescription,jobDescription}=req.body
 
-    const reportByAI = generateReport({resumeText,selfDescription,jobDescription})
-
-    const newReport= reportModel.create({
+    const reportByAI = await generateReport({resumeText,selfDescription,jobDescription})
+    const newReport= await reportModel.create({
         resumeText,
         selfDescription,
         jobDescription,
         user:req.user.id,
-        ...report
+        ...reportByAI
     })
-
     res.status(201).json({
         message:"interview report generated successfully",
         newReport
     })
+    }
+    catch(err)
+    {
+        res.status(500).json({ message: "Failed to generate report", error: err.message });
+    }
+    //if we put success message outside try catch block, that message will sstill be sent in case of an error
 }

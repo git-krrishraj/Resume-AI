@@ -1,0 +1,368 @@
+// Dark pink minimal theme
+$bg: #130b10;
+$panel: #190e14;
+$surface: #221420;
+$border: #35202c;
+$text: #f4e8ee;
+$muted: #a58c9a;
+$pink: #d12e72; // fills and borders
+$pink-light: #f07aa6; // pink text on dark
+$pink-tint: rgba(209, 46, 114, 0.14);
+
+.interview {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 290px;
+  height: 100vh;
+  background: $bg;
+  color: $text;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid $pink-light;
+    outline-offset: 2px;
+  }
+
+  &--empty {
+    grid-template-columns: 1fr;
+    display: grid;
+    place-items: center;
+    color: $muted;
+  }
+
+  // ---------- Left: score + nav ----------
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2.5rem 1.25rem;
+    background: $panel;
+    border-right: 1px solid $border;
+    overflow-y: auto;
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      width: 100%;
+      margin-top: 2.5rem;
+    }
+  }
+
+  &__score {
+    --score: 0;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 120px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient($pink calc(var(--score) * 1%), $surface 0);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: $panel;
+    }
+
+    span {
+      position: relative;
+      font-size: 1.75rem;
+      font-weight: 600;
+    }
+  }
+
+  &__score-text {
+    color: $muted;
+    font-size: 0.875rem;
+  }
+
+  &__nav-btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    color: $muted;
+    background: transparent;
+    border: 0;
+    border-left: 2px solid transparent;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover {
+      color: $text;
+      background: $surface;
+    }
+
+    &.is-active {
+      color: $pink-light;
+      background: $pink-tint;
+      border-left-color: $pink;
+    }
+  }
+
+  // ---------- Center: main data ----------
+  &__main {
+    padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem);
+    overflow-y: auto;
+  }
+
+  &__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid $border;
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    span {
+      color: $muted;
+      font-size: 0.875rem;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 75ch;
+  }
+
+  &__q {
+    background: $panel;
+    border: 1px solid $border;
+    border-radius: 10px;
+    transition: border-color 0.2s;
+
+    &:hover,
+    &[open] {
+      border-color: $pink;
+    }
+
+    summary {
+      position: relative;
+      padding: 1rem 3rem 1rem 1.25rem;
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      // plus / minus indicator
+      &::after {
+        content: "+";
+        position: absolute;
+        right: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $pink-light;
+        font-size: 1.25rem;
+        font-weight: 400;
+      }
+    }
+
+    &[open] summary::after {
+      content: "\2212";
+    }
+  }
+
+  &__q-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0 1.25rem 1.25rem;
+    color: #d9c6d0;
+  }
+
+  &__q-label {
+    margin-top: 0.5rem;
+    color: $pink-light;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  // ---------- Roadmap (a real sequence, so days are numbered) ----------
+  &__roadmap {
+    max-width: 75ch;
+    border-left: 1px solid $border;
+    margin-left: 0.5rem;
+  }
+
+  &__step {
+    position: relative;
+    padding: 0 0 2rem 1.75rem;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    // timeline dot
+    &::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 0.45rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: $pink;
+    }
+
+    h3 {
+      margin: 0.15rem 0 0.75rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: #d9c6d0;
+    }
+
+    li {
+      position: relative;
+      padding-left: 1.1rem;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.7em;
+        width: 5px;
+        height: 1px;
+        background: $pink-light;
+      }
+    }
+  }
+
+  &__day {
+    color: $pink-light;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  // ---------- Right: skill gaps ----------
+  &__gaps {
+    padding: 2.5rem 1.25rem;
+    background: $panel;
+    border-left: 1px solid $border;
+    overflow-y: auto;
+
+    h2 {
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+
+  &__gap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.9rem 1rem;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+
+  &__chip {
+    padding: 0.1rem 0.6rem;
+    border: 1px solid;
+    border-radius: 999px;
+    font-size: 0.75rem;
+
+    &--high {
+      color: #fff;
+      background: $pink;
+      border-color: $pink;
+    }
+
+    &--medium {
+      color: $pink-light;
+      border-color: $pink;
+    }
+
+    &--low {
+      color: $muted;
+      border-color: $border;
+    }
+  }
+}
+
+// ---------- Responsive: stack panels on small screens ----------
+@media (max-width: 960px) {
+  .interview {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+
+    &__nav {
+      border-right: 0;
+      border-bottom: 1px solid $border;
+
+      nav {
+        margin-top: 1.5rem;
+      }
+    }
+
+    &__main {
+      overflow: visible;
+    }
+
+    &__gaps {
+      border-left: 0;
+      border-top: 1px solid $border;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interview * {
+    transition: none !important;
+  }
+}
