@@ -13,8 +13,9 @@ export const UseAuth= ()=>{
         const data=await login({email,password})
         setUser(data.user)
     } 
-    catch(err){
-
+    catch(error){
+        console.log(error)
+        throw error
     }finally {
         setLoading(false)
     }
@@ -27,7 +28,7 @@ export const UseAuth= ()=>{
             setUser(data.user)
             setLoading(false)
         }catch(error){
-          
+          console.log(error)
         }finally{
             setLoading(false)
         }
@@ -41,7 +42,7 @@ export const UseAuth= ()=>{
         }
         catch(err)
         {
-
+            console.log(err)
         }
         finally{
             setLoading(false)

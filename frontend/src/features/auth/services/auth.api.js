@@ -13,7 +13,6 @@ export const register= async ({username,email,password})=>{
     catch(err)
     {
         console.log(err)
-        throw err
     }
 }
 
@@ -25,6 +24,7 @@ export const login = async ({email,password})=>{
     catch(err)
     {
         console.log(err)
+        throw err
     }
 }
 

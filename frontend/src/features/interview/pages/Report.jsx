@@ -1,12 +1,12 @@
 import { useState } from "react";
 import "../styles/report.scss";
+import { useInterview } from "../hooks/useInterview";
 
 const SECTIONS = [
   { id: "tech", label: "Technical questions" },
   { id: "behave", label: "Behaviour questions" },
   { id: "roadmap", label: "Roadmap" },
 ];
-
 const QuestionList = ({ items }) => (
   <ul className="interview__list">
     {items.map((item, i) => (
@@ -41,7 +41,8 @@ const Roadmap = ({ plan }) => (
   </ol>
 );
 
-const Interview = ({ report }) => {
+const Interview = () => {
+  const {report}=useInterview()
   const [active, setActive] = useState("tech");
 
   if (!report) {

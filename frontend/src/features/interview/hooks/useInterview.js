@@ -1,0 +1,60 @@
+import { InterviewContext } from "../interview.context";
+import { useContext } from "react";
+import {generateInterviewReport,getAllInterviewReports,getInterviewReportById} from "../services/interview.api"
+
+
+export const useInterview = ()=>{
+    const context = useContext(InterviewContext)
+
+    if(!context)
+    {
+        throw new console.error("useInterview must be used inside context provider");
+    }
+
+    const {report,setReport,loading,setLoading,allReports,setAllReports}=context
+
+    const generateReport=async ({jobDescription,selfDescription,resume})=>{
+        setLoading(true)
+        try{
+            const response=await generateInterviewReport({jobDescription,selfDescription,resume})
+            setReport(response.newReport)
+            return response.newReport
+        }
+        catch(err){
+            console.log(err)
+            throw err
+        }
+        finally{
+            setLoading(false)
+        }
+    }
+    const getReport=async (reportId)=>{
+        setLoading(true)
+        try{
+            const response = await getInterviewReportById(reportId)
+            setReport(response.foundReport)
+        }
+        catch(err){
+            console.log(err)
+        }
+        finally{
+            setLoading(false)
+        }
+    }
+    const getAllReports=async ()=>{
+        setLoading(true)
+        try{
+            const response = await getInterviewReportById()
+            setAllReports(response.allReports)
+        }
+        catch(err)
+        {
+            console.log(err)
+        }
+        finally{
+            setLoading(false)
+        }
+    }
+
+    return {loading,report,allReports,generateReport,getAllReports,getReport}
+}

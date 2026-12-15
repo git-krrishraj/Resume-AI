@@ -10,14 +10,20 @@
     //now doing two way binding 
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
+    const [error, setError] = useState("")
 
     const navigate = useNavigate()
     const submitHandler=async (e)=>{
         e.preventDefault()
-        await handleLogin({email,password})
-        setEmail("") 
-        setPassword("")
-        navigate('/')
+        setError("")
+        try {
+            await handleLogin({email,password})
+            setEmail("")
+            setPassword("")
+            navigate('/')
+        } catch (error) {
+            setError(error.response?.data?.message || "Login failed. Please try again.")
+        }
     }
 
     if(loading)
@@ -36,6 +42,7 @@
         <div className={styles['form-container']}>
             <h1>Login</h1>
             <form onSubmit={submitHandler}>
+                {error && <p role="alert">{error}</p>}
                 <label htmlFor="login-email">Email</label>
                 <input onChange={(e)=>{
                     setEmail(e.target.value)
