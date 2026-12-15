@@ -44,7 +44,7 @@ export const useInterview = ()=>{
     const getAllReports=async ()=>{
         setLoading(true)
         try{
-            const response = await getInterviewReportById()
+            const response = await getAllInterviewReports()
             setAllReports(response.allReports)
         }
         catch(err)

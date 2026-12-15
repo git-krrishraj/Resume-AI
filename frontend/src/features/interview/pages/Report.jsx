@@ -1,7 +1,8 @@
 import { useState } from "react";
 import "../styles/report.scss";
 import { useInterview } from "../hooks/useInterview";
-
+import { useParams } from "react-router";
+import { useEffect } from "react";
 const SECTIONS = [
   { id: "tech", label: "Technical questions" },
   { id: "behave", label: "Behaviour questions" },
@@ -42,9 +43,22 @@ const Roadmap = ({ plan }) => (
 );
 
 const Interview = () => {
-  const {report}=useInterview()
+  const {interviewId} = useParams()
+  const {report,getReport,loading}=useInterview()
   const [active, setActive] = useState("tech");
 
+  useEffect(() => {
+    getReport(interviewId)
+  }, [interviewId])
+  
+  if(loading)
+  {
+    return(
+      <main>
+        <p>Loading...</p>
+      </main>
+    )
+  }
   if (!report) {
     return (
       <main className="interview interview--empty">

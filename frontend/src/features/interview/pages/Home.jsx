@@ -1,15 +1,18 @@
-import React from 'react'
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { useInterview } from '../hooks/useInterview'
 import {useNavigate} from 'react-router'
 import "../styles/home.scss"
 const Home = () => {
-    const {loading,generateReport}=useInterview()
+    const {loading,generateReport,allReports,getAllReports}=useInterview()
     const [selfDescription, setselfDescription] = useState("")
     const [jobDescription, setjobDescription] = useState("")
     const [error, setError] = useState("")
     const resumeInputRef=useRef()
     const navigate = useNavigate()
+    useEffect(() => {
+      getAllReports()
+    }, [])
+
     const handleSubmit = async ()=>{
         setError("")
         const resume=resumeInputRef.current?.files?.[0]
@@ -30,16 +33,6 @@ const Home = () => {
         }catch(error){
             setError(error.response?.data?.message || error.message || "Unable to generate the report.")
         }
-    }
-    if(loading)
-    {
-        return(
-            <main>
-            <div>
-                <p>Loading...</p>
-            </div>
-            </main>
-        )
     }
   return (
     <div className='home'>
@@ -62,9 +55,21 @@ const Home = () => {
             </div>
             <div className="bottom">
                 {error && <p role="alert">{error}</p>}
-                <button type="button" onClick={handleSubmit}>Generate Report</button>
+                <button disabled={loading} type="button" onClick={handleSubmit}>{loading?"Generating...":"Generate Report"}</button>
             </div>
         </div>
+        {allReports.length>0 && (
+            <div className='previous-reports'>
+                <h2>Recent Reports</h2>
+                <div className='previous-reports-list'>
+                        {allReports.map((report)=>{
+                           return  <p key={report._id} onClick={()=>{
+                            navigate(`/interview/${report._id}`)
+                           }}>{report.jobTitle}</p>
+                        })}
+                </div>
+            </div>
+        )}
     </div>
   )
 }

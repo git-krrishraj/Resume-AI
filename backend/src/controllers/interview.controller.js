@@ -1,5 +1,5 @@
 import { PDFParse } from "pdf-parse";
-import { generateReport } from "../services/ai.service.js";
+import { generateReport , generateResumePdf } from "../services/ai.service.js";
 import { reportModel } from "../models/report.model.js";
 
 
@@ -34,7 +34,7 @@ export const makeReport=async (req,res)=>{
 
 
 export const getReportById= async(req,res)=>{
-    const {reportId}=req.params;
+    const {reportId}=req.params
 
     const foundReport=await reportModel.findOne({_id:reportId,user:req.user.id})
 
@@ -60,4 +60,29 @@ export const getAllReports= async(req,res)=>{
         message:"All reports fetched successfully",
         allReports
     })
+}
+
+
+export const generateResumePdfController = async(req,res)=>{
+    const {reportId}=req.params
+
+    const foundReport=await reportModel.findOne({_id:reportId,user:req.user.id})
+
+    if(!foundReport)
+    {
+        return res.status(404).json({
+            message:"Interview report not found"
+        })
+    }
+
+    const {resumeText,selfDescription,jobDescription}=foundReport
+
+    const pdfBuffer=await generateResumePdf({resumeText,selfDescription,jobDescription})
+
+    res.set({
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename=resume_${reportId}.pdf`,
+    })
+    
+    res.send(pdfBuffer)
 }
