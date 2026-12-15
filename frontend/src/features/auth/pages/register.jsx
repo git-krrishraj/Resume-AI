@@ -11,8 +11,8 @@ const Register = () => {
         const [email, setEmail] = useState("")
         const [password, setPassword] = useState("")
         const [username, setUsername] = useState("")
-    const navigate = useNavigate()
-   const submitHandler=async (e)=>{
+        const navigate = useNavigate()
+        const submitHandler=async (e)=>{
         e.preventDefault()
         await handleRegister({email,password,username})
         setEmail("") 

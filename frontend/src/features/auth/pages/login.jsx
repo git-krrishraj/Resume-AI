@@ -28,7 +28,7 @@
 
     if(loading)
     {
-        return <div>Loading....</div>
+        return <div className="interview interview--empty">Loading....</div>
     }
 
    return (
