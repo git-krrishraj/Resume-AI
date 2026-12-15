@@ -8,7 +8,7 @@ const Protected = ({children}) => {
     if(loading)
     {
         return (
-            <div>Loading....</div>
+            <div className="interview interview--empty">Loading....</div>
         )
     }
 

@@ -102,7 +102,7 @@ export const generateReport = async ({ resumeText, selfDescription, jobDescripti
     jobDescription:${jobDescription}
     `
     const interaction = await ai.interactions.create({
-        model: "gemini-3.8-flash",
+        model: "gemini-3.1-flash-lite",
         input: prompt,
         response_format: {
             type: 'text',
@@ -146,7 +146,7 @@ export const generateResumePdf = async ({resumeText,selfDescription,jobDescripti
                         The resume should not be so lengthy, it should ideally be 1-2 pages long when converted to PDF. Focus on quality rather than quantity and make sure to include all the relevant information that can increase the candidate's chances of getting an interview call for the given job description.
                     `
     const interaction = await ai.interactions.create({
-        model: "gemini-3.6-flash",
+        model: "gemini-3.1-flash-lite",
         input: prompt,
         response_format: {
             type: 'text',

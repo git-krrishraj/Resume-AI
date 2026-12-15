@@ -44,7 +44,7 @@ const Roadmap = ({ plan }) => (
 
 const Interview = () => {
   const {interviewId} = useParams()
-  const {report,getReport,loading,getResumePdf}=useInterview()
+  const {report,getReport,loading,getResumePdf,pdfloading}=useInterview()
   const [active, setActive] = useState("tech");
 
   useEffect(() => {
@@ -54,11 +54,19 @@ const Interview = () => {
   if(loading)
   {
     return(
-      <main>
+      <main className="interview interview--empty">
         <p>Loading...</p>
       </main>
     )
   }
+  if(pdfloading)
+  {
+    return(
+      <main className="interview interview--empty">
+        <p>Generating your Resume PDF...</p>
+      </main>
+    )
+  } 
   if (!report) {
     return (
       <main className="interview interview--empty">

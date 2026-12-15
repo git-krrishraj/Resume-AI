@@ -1,5 +1,6 @@
 .home{
-    background-color: #f5b1c4;
+    background-color: #130b10;
+    color: #f4e8ee;
     height: 100%;
     width: 100%;
     display: flex;
@@ -11,22 +12,21 @@
     box-sizing: border-box;
     overflow-y: auto;
     .input-groups{
-        background-color: #f5b1c4;
+        background-color: #130b10;
         display: flex;
         width: 80%;
         height: 70%;
         flex: 0 0 70%;
         justify-content: space-between;
         .left{
-            background-color: #f5b1c4;
+            background-color: #130b10;
             width: 50%;
-            border-right: 2px solid #e7b6c4;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             h3{
-                color: #ffffff;
-                background-color: #d96b8b;
+                color: #f4e8ee;
+                background-color: #d12e72;
                 text-align: center;
                  padding: 5px;
                 border-radius: 5px;
@@ -40,22 +40,23 @@
                 border-radius: 15px;
                 padding: 15px;
                 margin-right: 5px;
-                background-color: #ffffff;
-                color: #d96b8b;
+                background-color: #221420;
+                color: #f4e8ee;
                 border: none;
                 resize: none;
             }
         }
         .right{
-            background-color: #f5b1c4;
+            background-color: #130b10;
             width: 50%;
             display: flex;
             align-items: center;
             flex-direction: column;
             justify-content: space-between;
             h4{
-                color: #ffffff;
-                background-color: #d96b8b;
+                color: #f4e8ee;
+                background-color: #d12e72;
+                margin-bottom: 5px;
                 text-align: center;
                 padding: 5px;
                 border-radius: 5px;
@@ -71,20 +72,21 @@
                 padding: 15px;
                 margin-right: 5px;
                 resize: none;
-                background-color: #ffffff;
-                 color: #d96b8b;
+                background-color: #221420;
+                 color: #f4e8ee;
             }
             label{
                 text-align: center;
                 font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-                font-size: 0.9rem;
+                font-size: 0.7rem;
+                margin-bottom: 10px;
                 font-weight: 500;
-                background-color: #f8dce5;
-                color: #4a2d37;
+                background-color: #221420;
+                color: #f4e8ee;
                 padding: 10px;
                 border-radius: 10px;
                 &:hover{
-                    background-color: #edb3c4;
+                    background-color: #35202c;
                 }
                 width: fit-content;
                 cursor: pointer;
@@ -96,10 +98,11 @@
             button{
                 appearance: none;
                 border: none;
-                background-color:#ffffff;
+                background-color: #d12e72;
+                color: #f4e8ee;
                 font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
                 &:hover{
-                    background-color: #f8dce5;
+                    background-color: #f07aa6;
                 }
                 padding: 5px;
                 border-radius: 5px;
@@ -110,18 +113,18 @@
         display: flex;
         align-items: center;
         flex-direction: column;
-        background-color:#d96b8b;
+        background-color: #d12e72;
         border-radius: 10px;
         width: 30%;
         gap: 10px;
-        color:whitesmoke;
+        color: #f4e8ee;
         font-size: large;
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         p{
             text-align: center;
             &:hover{
                 cursor: pointer;
-                color:#4a2d37;
+                color: #130b10;
             }
         }
     }

@@ -1,5 +1,6 @@
 .form-container{
-    background-color: rgb(186, 233, 140);
+    background-color: #190e14;
+    color: #f4e8ee;
     display: flex;
     align-items: center;
     justify-content: space-evenly;
@@ -18,14 +19,16 @@
     };
     input{
     border-radius: 30px;
-    border: 2px solid black;
+    border: 2px solid #35202c;
     outline: none;
     height: 30px;
     padding-left: 10px;
     font-size: large;
+    background-color: #221420;
+    color: #f4e8ee;
     };
     a{
-        color: red;
+        color: #f07aa6;
         text-decoration: none
     };
 }

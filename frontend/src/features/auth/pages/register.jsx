@@ -26,7 +26,7 @@ const Register = () => {
             display:"flex",
             alignItems:"center",
             justifyContent:"center",
-            backgroundColor:"#4f4f4f"
+            backgroundColor:"#130b10"
         }}>
             <div className={styles['form-container']}>
                 <h1>Register</h1>

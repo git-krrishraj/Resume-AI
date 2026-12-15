@@ -11,7 +11,7 @@ export const useInterview = ()=>{
         throw new console.error("useInterview must be used inside context provider");
     }
 
-    const {report,setReport,loading,setLoading,allReports,setAllReports}=context
+    const {report,setReport,loading,setLoading,allReports,setAllReports,pdfloading,setPdfLoading}=context
 
     const generateReport=async ({jobDescription,selfDescription,resume})=>{
         setLoading(true)
@@ -56,7 +56,7 @@ export const useInterview = ()=>{
         }
     }
     const getResumePdf= async (reportId)=>{
-        setLoading(true)
+        setPdfLoading(true)
         try{
             const response = await generateResumePdf({reportId})
             const url=window.URL.createObjectURL(response)
@@ -72,8 +72,8 @@ export const useInterview = ()=>{
             console.log(err)
         }
         finally{
-            setLoading(false)
+            setPdfLoading(false)
         }
     }
-    return {loading,report,allReports,generateReport,getAllReports,getReport,getResumePdf}
+    return {loading,pdfloading,report,allReports,generateReport,getAllReports,getReport,getResumePdf}
 }

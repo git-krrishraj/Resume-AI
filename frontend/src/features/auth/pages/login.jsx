@@ -37,7 +37,7 @@
         display:"flex",
         alignItems:"center",
         justifyContent:"center",
-        backgroundColor:"rgb(244, 210, 242)"
+        backgroundColor:"#130b10"
     }}>
         <div className={styles['form-container']}>
             <h1>Login</h1>
