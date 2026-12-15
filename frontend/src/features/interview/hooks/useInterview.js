@@ -1,6 +1,6 @@
 import { InterviewContext } from "../interview.context";
 import { useContext } from "react";
-import {generateInterviewReport,getAllInterviewReports,getInterviewReportById} from "../services/interview.api"
+import {generateInterviewReport,getAllInterviewReports,getInterviewReportById,generateResumePdf} from "../services/interview.api"
 
 
 export const useInterview = ()=>{
@@ -55,6 +55,25 @@ export const useInterview = ()=>{
             setLoading(false)
         }
     }
-
-    return {loading,report,allReports,generateReport,getAllReports,getReport}
+    const getResumePdf= async (reportId)=>{
+        setLoading(true)
+        try{
+            const response = await generateResumePdf({reportId})
+            const url=window.URL.createObjectURL(response)
+            const link = document.createElement("a")
+            link.href=url
+            link.setAttribute("download",`resume.${reportId}.pdf`)
+            document.body.appendChild(link)
+            link.click()
+            link.remove()
+            window.setTimeout(() => window.URL.revokeObjectURL(url), 1000)
+        }
+        catch(err){
+            console.log(err)
+        }
+        finally{
+            setLoading(false)
+        }
+    }
+    return {loading,report,allReports,generateReport,getAllReports,getReport,getResumePdf}
 }

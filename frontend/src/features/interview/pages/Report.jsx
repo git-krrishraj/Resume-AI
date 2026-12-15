@@ -44,7 +44,7 @@ const Roadmap = ({ plan }) => (
 
 const Interview = () => {
   const {interviewId} = useParams()
-  const {report,getReport,loading}=useInterview()
+  const {report,getReport,loading,getResumePdf}=useInterview()
   const [active, setActive] = useState("tech");
 
   useEffect(() => {
@@ -98,6 +98,7 @@ const Interview = () => {
             </button>
           ))}
         </nav>
+        <button onClick={()=>{getResumePdf(report._id)}}className="download-btn">Download AI Resume</button>
       </aside>
 
       {/* Center: main data */}

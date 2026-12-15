@@ -28,5 +28,10 @@ export const getAllInterviewReports= async ()=>{
 }
 
 export const generateResumePdf = async({reportId})=>{
-    const response = await api.post(`/api/interview/resume/pdf/${reportId}`)
+    const response = await api.post(
+        `/api/interview/report/pdf/${reportId}`,
+        null,
+        { responseType: "blob" }
+    )
+    return response.data
 }
